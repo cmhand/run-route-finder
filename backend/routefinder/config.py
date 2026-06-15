@@ -105,7 +105,7 @@ def load_settings() -> Settings:
         network_provider=os.getenv("NETWORK_PROVIDER", "demo").lower(),
         overpass_url=os.getenv("OVERPASS_URL", "https://overpass-api.de/api/interpreter"),
         default_search_radius_meters=_int("DEFAULT_SEARCH_RADIUS_METERS", 3200),
-        max_search_radius_meters=_int("MAX_SEARCH_RADIUS_METERS", 8000),
+        max_search_radius_meters=_int("MAX_SEARCH_RADIUS_METERS", 8050),
         default_min_one_way_meters=_int("DEFAULT_MIN_ONE_WAY_METERS", 1609),
         default_result_limit=_int("DEFAULT_RESULT_LIMIT", 10),
         max_result_limit=_int("MAX_RESULT_LIMIT", 20),
