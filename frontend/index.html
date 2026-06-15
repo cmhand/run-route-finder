@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Running Route Finder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="search-panel" aria-label="Route search controls">
+        <div class="brand-row">
+          <div>
+            <h1>Running Route Finder</h1>
+            <p class="muted">Find ranked run options near an address, park, hotel, or meeting spot.</p>
+          </div>
+          <div class="status-pill" id="apiStatus">Ready</div>
+        </div>
+
+        <form id="routeForm" class="control-grid">
+          <label class="full">
+            <span>Address or place</span>
+            <input id="addressText" name="addressText" autocomplete="street-address" value="Freedom Park, Charlotte, NC" required />
+          </label>
+
+          <label>
+            <span>Radius</span>
+            <select id="searchRadiusMiles" name="searchRadiusMiles">
+              <option value="0.5">0.5 mi</option>
+              <option value="1">1 mi</option>
+              <option value="2" selected>2 mi</option>
+              <option value="5">5 mi</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Min one-way</span>
+            <input id="minOneWayMiles" name="minOneWayMiles" type="number" min="0.2" max="8" step="0.1" value="1.0" />
+          </label>
+
+          <label>
+            <span>Target total</span>
+            <input id="targetTotalMiles" name="targetTotalMiles" type="number" min="0" max="15" step="0.1" value="3.2" />
+          </label>
+
+          <fieldset class="segmented full">
+            <legend>Route type</legend>
+            <label><input type="radio" name="routeType" value="any" checked /><span>Any</span></label>
+            <label><input type="radio" name="routeType" value="one_way" /><span>One-way</span></label>
+            <label><input type="radio" name="routeType" value="out_and_back" /><span>Out/back</span></label>
+            <label><input type="radio" name="routeType" value="loop" /><span>Loop</span></label>
+          </fieldset>
+
+          <label>
+            <span>Greenway/trail</span>
+            <select id="greenwayPreference" name="greenwayPreference">
+              <option value="off">Off</option>
+              <option value="prefer" selected>Prefer</option>
+              <option value="require">Require</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Elevation</span>
+            <select id="elevationPreference" name="elevationPreference">
+              <option value="any">Any</option>
+              <option value="flatter" selected>Flatter</option>
+              <option value="hills_ok">Hills ok</option>
+            </select>
+          </label>
+
+          <label class="toggle">
+            <input id="avoidMajorRoads" name="avoidMajorRoads" type="checkbox" checked />
+            <span>Avoid major roads</span>
+          </label>
+
+          <button type="submit" class="primary full">Find routes</button>
+        </form>
+
+        <div id="messageArea" class="message-area" aria-live="polite"></div>
+      </section>
+
+      <section class="map-panel" aria-label="Route map">
+        <div class="map-header">
+          <div>
+            <h2 id="mapTitle">Map inspection</h2>
+            <p id="mapSubtitle" class="muted">Search results will appear here.</p>
+          </div>
+          <button id="fitMapButton" type="button" class="ghost">Fit</button>
+        </div>
+        <div id="mapCanvas" class="map-canvas" role="img" aria-label="Generated route map"></div>
+      </section>
+
+      <section class="results-panel" aria-label="Route results">
+        <div class="results-header">
+          <div>
+            <h2>Routes</h2>
+            <p id="resultsMeta" class="muted">No search yet.</p>
+          </div>
+        </div>
+        <div id="resultsList" class="results-list"></div>
+      </section>
+
+      <section class="detail-panel" aria-label="Selected route details">
+        <h2 id="detailTitle">Route details</h2>
+        <div id="detailBody" class="detail-body muted">Select a route to inspect distance, quality, warnings, and score breakdown.</div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
